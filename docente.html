@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel docente · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="docente.css">
+</head>
+<body>
+  <div class="teacher-app teacher-dashboard">
+    <aside class="teacher-sidebar">
+      <a class="teacher-brand" href="docente.html">STUDY PLAY <span>DOCENTES</span></a>
+      <p class="sidebar-caption">GESTIÓN ACADÉMICA</p>
+      <nav aria-label="Navegación docente">
+        <a class="sidebar-link active" href="#classOverview"><span aria-hidden="true">▦</span> Resumen de clase</a>
+        <a class="sidebar-link" href="#missionsSection"><span aria-hidden="true">✓</span> Entregas y notas</a>
+        <a class="sidebar-link" href="perfil_docente.html"><span aria-hidden="true">○</span> Mi perfil</a>
+      </nav>
+      <p class="sidebar-note">Consulta el avance y las tareas pendientes de revisión.</p>
+    </aside>
+
+    <div class="teacher-dashboard-page">
+      <header class="teacher-dashboard-topbar">
+        <p>Study Play <span aria-hidden="true">/</span> Panel docente</p>
+        <nav aria-label="Acciones de cuenta">
+          <button type="button" id="darkModeToggle" aria-pressed="false">🌙 Activar modo oscuro</button>
+          <button type="button" id="teacherLogout">Cerrar sesión</button>
+        </nav>
+      </header>
+
+      <main class="teacher-main">
+      <section class="teacher-heading" id="classOverview">
+        <div>
+          <p class="eyebrow">SEGUIMIENTO ACADÉMICO</p>
+          <h1>Mis clases</h1>
+          <p id="teacherGreeting">Consulta notas, avance y tareas pendientes de tus estudiantes.</p>
+        </div>
+        <div class="teacher-avatar" id="teacherAvatar" aria-hidden="true">D</div>
+      </section>
+
+      <section class="teacher-class-card" aria-label="Clase seleccionada">
+        <div class="class-icon" aria-hidden="true">▦</div>
+        <div class="class-details">
+          <p class="eyebrow">CLASE SELECCIONADA</p>
+          <h2 id="teacherClassName">Cargando clase…</h2>
+          <div class="class-tags">
+            <span>Materia: <strong id="classSubject">—</strong></span>
+            <span>Trimestre: <strong id="classTrimester">—</strong></span>
+            <span>Grado escolar: <strong id="classGrade">No registrado</strong></span>
+          </div>
+        </div>
+        <p class="class-note">Las clases se organizan por materia y trimestre.</p>
+      </section>
+
+      <section class="teacher-stats" aria-label="Estadísticas de seguimiento">
+        <article><span>Estudiantes registrados</span><strong id="studentCount">—</strong><small>en Study Play</small></article>
+        <article><span>Entregas completadas</span><strong id="completedCount">—</strong><small>en esta clase</small></article>
+        <article><span>Pendientes de revisión</span><strong id="pendingCount">—</strong><small>requieren seguimiento</small></article>
+        <article><span>Promedio de notas</span><strong id="averageGrade">—</strong><small>revisadas · sobre 5,0</small></article>
+      </section>
+
+      <section class="teacher-analytics" aria-label="Avance de la clase">
+        <article class="analytics-card progress-card">
+          <div class="analytics-heading">
+            <div>
+              <p class="eyebrow">AVANCE ESTADÍSTICO</p>
+              <h2>Revisión de entregas</h2>
+            </div>
+            <strong id="reviewProgressPercent">0%</strong>
+          </div>
+          <div class="progress-track" role="progressbar" id="reviewProgressBar" aria-label="Entregas revisadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <span id="reviewProgressFill"></span>
+          </div>
+          <p id="reviewProgressText">0 de 0 entregas revisadas.</p>
+        </article>
+        <article class="analytics-card pending-card">
+          <div class="pending-icon" aria-hidden="true">!</div>
+          <div>
+            <p class="eyebrow">TAREAS PENDIENTES</p>
+            <h2><span id="pendingTaskCount">—</span> por revisar</h2>
+            <p>Filtra las entregas pendientes para dar seguimiento.</p>
+          </div>
+          <button type="button" class="teacher-button secondary" id="showPendingReviews">Ver pendientes</button>
+        </article>
+      </section>
+
+      <section class="teacher-workspace" id="missionsSection" aria-labelledby="missionsHeading">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">SEGUIMIENTO DE LA CLASE</p>
+            <h2 id="missionsHeading">Entregas y notas</h2>
+          </div>
+          <button type="button" class="teacher-button secondary" id="refreshDashboard">Actualizar</button>
+        </div>
+        <div class="teacher-filters">
+          <label>Materia
+            <select id="subjectFilter">
+              <option value="espanol">Español</option>
+              <option value="ciencias">Ciencias Naturales</option>
+              <option value="matematicas">Matemáticas</option>
+            </select>
+          </label>
+          <label>Trimestre
+            <select id="trimesterFilter">
+              <option value="0">Sin trimestre</option>
+              <option value="1">Primer trimestre</option>
+              <option value="2">Segundo trimestre</option>
+              <option value="3" selected>Tercer trimestre</option>
+            </select>
+          </label>
+          <label>Estado de revisión
+            <select id="reviewFilter">
+              <option value="all">Todas las entregas</option>
+              <option value="pending">Pendientes</option>
+              <option value="reviewed">Revisadas</option>
+            </select>
+          </label>
+        </div>
+        <section class="delivery-notice" id="deliveryNotice" aria-labelledby="deliveryNoticeHeading" aria-live="polite" hidden>
+          <div>
+            <h3 id="deliveryNoticeHeading">Nueva misión completada</h3>
+            <p>Revisa la nota registrada por el estudiante y confirma la calificación.</p>
+            <ul id="deliveryNoticeList"></ul>
+          </div>
+          <button type="button" class="teacher-button secondary" id="dismissDeliveryNotice">Ocultar aviso</button>
+        </section>
+        <p class="teacher-status" id="teacherStatus" role="status" aria-live="polite"></p>
+        <div class="teacher-student-list" id="studentList"></div>
+      </section>
+      </main>
+    </div>
+  </div>
+  <script src="docente.js" defer></script>
+</body>
+</html>

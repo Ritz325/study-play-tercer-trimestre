@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Perfil docente · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="docente.css">
+</head>
+<body>
+  <div class="teacher-app teacher-dashboard">
+    <aside class="teacher-sidebar">
+      <a class="teacher-brand" href="docente.html">STUDY PLAY <span>DOCENTES</span></a>
+      <p class="sidebar-caption">GESTIÓN ACADÉMICA</p>
+      <nav aria-label="Navegación docente">
+        <a class="sidebar-link" href="docente.html#classOverview"><span aria-hidden="true">▦</span> Resumen de clase</a>
+        <a class="sidebar-link" href="docente.html#missionsSection"><span aria-hidden="true">✓</span> Entregas y notas</a>
+        <a class="sidebar-link active" href="perfil_docente.html" aria-current="page"><span aria-hidden="true">○</span> Mi perfil</a>
+      </nav>
+      <p class="sidebar-note">Administra tus datos y consulta tu actividad de revisión.</p>
+    </aside>
+
+    <div class="teacher-dashboard-page">
+      <header class="teacher-dashboard-topbar">
+        <p>Study Play <span aria-hidden="true">/</span> Perfil docente</p>
+        <nav aria-label="Acciones de cuenta">
+          <button type="button" id="darkModeToggle" aria-pressed="false">🌙 Activar modo oscuro</button>
+          <button type="button" id="teacherLogout">Cerrar sesión</button>
+        </nav>
+      </header>
+      <main class="teacher-main teacher-profile" id="teacherProfile">
+        <p class="teacher-status" role="status" aria-live="polite">Cargando perfil…</p>
+      </main>
+    </div>
+  </div>
+  <script src="perfil_docente.js" defer></script>
+</body>
+</html>

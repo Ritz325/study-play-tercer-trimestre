@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chat con el mentor · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="chat_mentor.css">
+
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <header class="bar-top">
+    <a class="logo" href="index.html#map" aria-label="Volver a la isla"><span class="fox"><img src="assets/images/imagen_oficial_zorro_spark.jpg" alt="" data-fallback="🦊"></span><span>STUDY PLAY</span></a>
+    <span class="spacer"></span>
+    <a class="chip map" href="index.html#map">🗺️ Mapa</a>
+    <a class="chip back" id="pomodoroLink" href="estudio.html">⏱ Pomodoro</a>
+    <span class="chip here" aria-current="page">💬 Mentor</span>
+    <span class="chip streak" id="streak">🔥 0 días</span>
+    <span class="chip name">🙂 <b id="navUserName">Invitado</b></span>
+    <a class="avatar" href="perfil.html" id="avatar" aria-label="Perfil">🙂</a>
+  </header>
+
+  <main class="world">
+    <div class="layout">
+      <section class="card" aria-labelledby="tasksTitle">
+        <h1 id="tasksTitle">📚 Tus misiones</h1>
+        <div class="filters" id="filters" role="group" aria-label="Filtrar por materia"></div>
+        <div class="tasks" id="tasks"></div>
+      </section>
+
+      <section class="card chat" id="chatPanel" aria-label="Chat con el mentor">
+        <div class="chat-head">
+          <div class="mentor-head-copy">
+            <strong id="headName">Tu mentor</strong>
+            <small class="chat-status">● En línea</small>
+          </div>
+          <button class="btn gray" type="button" id="clearChat">Limpiar chat</button>
+        </div>
+        <div class="ctx" id="ctx" hidden></div>
+        <div class="msgs" id="msgs" role="log" aria-label="Mensajes del chat" aria-live="polite"></div>
+        <div class="quick" id="quick"></div>
+        <p class="privacy-note">La pregunta y la tarea seleccionada se envían a Gemini. No incluyas datos personales.</p>
+        <form class="composer" id="form">
+          <textarea id="input" rows="1" maxlength="500" placeholder="Escribe tu pregunta…" aria-label="Mensaje para el mentor"></textarea>
+          <button class="send" type="submit" id="send" aria-label="Enviar">➤</button>
+        </form>
+      </section>
+    </div>
+  </main>
+  <aside class="mentor-companion" aria-label="Mensaje de tu mentor">
+    <p class="mentor-thought" id="mentorThought"></p>
+    <img class="mentor-figure" id="mentorFigure" alt="" aria-hidden="true">
+  </aside>
+
+  <script src="chat_mentor.js" defer></script>
+</body>
+</html>

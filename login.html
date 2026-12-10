@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Iniciar sesión · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="login.css">
+
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="screen">
+    <main class="auth-page" id="main-content">
+    <div class="banner">
+      <h1 id="loginTitle">¡Hola de nuevo!</h1>
+      <p>Tu aventura académica te espera</p>
+    </div>
+
+    <section class="auth-menus" aria-label="Opciones de acceso">
+      <details class="auth-menu login-menu" open>
+        <summary>🔐 Iniciar sesión</summary>
+        <div class="auth-content">
+          <section class="stage" aria-label="Inicia sesión en Study Play">
+            <div class="island">
+              <span class="float a" aria-hidden="true">★</span>
+              <span class="float b" aria-hidden="true">⚡</span>
+              <span class="float c" aria-hidden="true">✦</span>
+              <div class="island-ground"><span class="avatar zorro-spark" id="avatar" role="img" aria-label="Zorro Spark"></span></div>
+              <p class="mentor-name" id="mentorName" aria-live="polite">🐾 Zorro Spark</p>
+              <div class="dots" role="group" aria-label="Conoce a los mentores">
+                <button type="button" data-i="0" aria-pressed="true" aria-label="Zorro Spark">🦊</button>
+                <button type="button" data-i="1" aria-pressed="false" aria-label="Panda Zen">🐼</button>
+                <button type="button" data-i="2" aria-pressed="false" aria-label="Gata Luna">🐱</button>
+                <button type="button" data-i="3" aria-pressed="false" aria-label="Tortuga Sage">🐢</button>
+              </div>
+            </div>
+            <section class="step-card" aria-labelledby="formTitle">
+              <div class="step-head"><span id="formTitle">INICIAR SESIÓN</span><span>🎮 ¡Vamos!</span></div>
+              <div class="segments" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <form id="loginForm">
+                <div class="form-field">
+                  <label for="email">✉ Correo electrónico</label>
+                  <input id="email" name="email" type="email" autocomplete="email" placeholder="estudiante@mail.com" required>
+                </div>
+                <div class="form-field">
+                  <div class="password-heading">
+                    <label for="password">🔒 Contraseña</label>
+                    <a class="text-action" href="#recover" id="recoverLink">¿Olvidaste tu contraseña?</a>
+                  </div>
+                  <div class="password-input-wrap">
+                    <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+                    <button class="password-toggle" id="togglePassword" type="button" aria-controls="password" aria-label="Mostrar contraseña" aria-pressed="false">👀 Ver</button>
+                  </div>
+                </div>
+                <p class="error" id="formError" role="alert"></p>
+                <button class="go" type="submit">Iniciar sesión</button>
+              </form>
+              <p class="notice">Tu sesión se protege en el servidor; la contraseña no se guarda en este navegador.</p>
+            </section>
+          </section>
+        </div>
+      </details>
+
+      <details class="auth-menu signup-menu">
+        <summary>🎒 Crear cuenta nueva</summary>
+        <div class="auth-content">
+          <div class="signup-card">
+            <div class="toys" aria-hidden="true"><span>📚</span><span>🎮</span><span>✏️</span><span>🧩</span><span>🏆</span><span>🔬</span></div>
+            <div class="signup-copy">
+              <h2>¡Únete a la aventura! 🚀</h2>
+              <p>Crea tu cuenta, elige a tu mentor y gana XP aprendiendo.</p>
+            </div>
+            <a class="btn" href="registro.html" id="registerLink"><span aria-hidden="true">🎒</span>Crear mi cuenta</a>
+          </div>
+        </div>
+      </details>
+    </section>
+    </main>
+  </div>
+  <script src="login.js" defer></script>
+</body>
+</html>

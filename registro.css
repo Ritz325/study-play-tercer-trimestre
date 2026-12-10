@@ -1,0 +1,87 @@
+:root{
+      --ink:#5a3512;--ink-soft:#8a6a45;--cream:#fff6dc;--cream-2:#fdeab8;--gold:#f7b92b;--gold-deep:#d8921a;
+      --orange:#ef7b24;--orange-deep:#b85618;--cyan:#0c91a3;--green:#4c9e50;--purple:#8751ca;--sea:#35b6f0;--sea-deep:#1683c9;
+      font-family:"Baloo 2",system-ui,sans-serif;font-size:16px;color:var(--ink);font-synthesis:none
+    }
+    *{box-sizing:border-box}
+    body{min-height:100vh;margin:0;background:linear-gradient(#8fdcff,var(--sea) 40%,var(--sea-deep));background-attachment:fixed}
+    a{color:inherit}
+    button,input{font:inherit}
+    :focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px var(--cyan)}
+    .screen{width:min(100%,1280px);min-height:100vh;margin:0 auto;background:var(--cream);box-shadow:0 0 0 4px var(--orange-deep),0 0 60px rgba(0,0,0,.25)}
+    .hud{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;height:68px;padding:0 32px;background:var(--orange);border-bottom:5px solid var(--orange-deep);color:#fff}
+    .brand{display:flex;align-items:center;gap:10px;font-size:19px;font-weight:800;letter-spacing:.03em;text-decoration:none}
+    .brand-icon{width:42px;height:42px;flex:none;display:block;border:2px solid #fff;border-radius:12px;background:#091c4b url("assets/images/imagen_oficial_zorro_spark.jpg") center/contain no-repeat;background-blend-mode:screen}
+    .hud-spacer{flex:1}
+    .hud-btn{width:44px;height:44px;flex:none;display:grid;place-items:center;border:0;border-radius:50%;background:#7a3f12;color:#fff;font-size:20px;text-decoration:none;cursor:pointer}
+    .hud-btn:hover{background:#94501b}
+    .banner{position:relative;width:560px;max-width:calc(100% - 40px);margin:28px auto 0;padding:14px 24px;text-align:center;background:#fffdf3;border:4px solid #ecd9a4;border-radius:20px;box-shadow:0 5px 0 #e0c77f}
+    .banner::before,.banner::after{content:"";position:absolute;top:50%;width:10px;height:10px;margin-top:-5px;border-radius:50%;background:var(--gold)}
+    .banner::before{left:14px}.banner::after{right:14px}
+    .banner h1{margin:0;font-size:38px;line-height:1.05;color:var(--ink);overflow-wrap:anywhere}
+    .banner p{margin:4px 0 0;font-size:17px;font-weight:700;color:var(--orange-deep)}
+    .stage{display:grid;grid-template-columns:420px 1fr;gap:56px;align-items:center;justify-content:center;width:1000px;max-width:100%;margin:0 auto;padding:28px 32px 36px}
+    .island{position:relative;display:grid;justify-items:center;gap:14px;overflow:hidden;padding:18px 12px;border-radius:32px;background:radial-gradient(ellipse at 50% 55%,#fff 0 38%,transparent 39%),linear-gradient(145deg,#e9ddff,#d9f6ff 56%,#d4f6d2)}
+    .float{position:absolute;z-index:1;display:grid;place-items:center;width:38px;height:38px;border:3px solid #fff;border-radius:50%;color:#fff;font-size:18px;box-shadow:0 3px 0 rgba(90,53,18,.16);animation:drift 4s ease-in-out infinite}
+    .float.a{top:18px;left:18px;background:var(--purple)}
+    .float.b{top:70px;right:16px;background:var(--gold);animation-delay:-1.3s}
+    .float.c{bottom:112px;left:14px;background:var(--green);animation-delay:-2.4s}
+    .island-ground{position:relative;width:320px;height:300px;display:grid;place-items:center}
+    .island-ground::before{content:"";position:absolute;left:0;right:0;bottom:0;height:130px;border-radius:50%;background:linear-gradient(#7fcf6a,#4c9e50);border-bottom:14px solid #7a4a22;box-shadow:0 8px 0 #5e3a19}
+    .avatar{position:relative;width:220px;height:220px;margin-bottom:46px;background:#091c4b url("assets/images/imagen_oficial_zorro_spark.jpg") center/contain no-repeat;background-blend-mode:screen;border:5px solid #fff;border-radius:28px;box-shadow:0 6px 0 var(--orange-deep);animation:bob 3s ease-in-out infinite}
+    .mentor-name{position:relative;margin:0;padding:4px 18px;border-radius:99px;background:var(--cream-2);border:2px solid #ecd9a4;font-weight:800;font-size:18px;box-shadow:0 3px 0 #e0c77f}
+    .step-card{position:relative;padding:20px 22px;background:radial-gradient(circle at 100% 0,#e9ddff 0,transparent 36%),radial-gradient(circle at 0 100%,#d9f6ff 0,transparent 30%),linear-gradient(145deg,#fffdf3,#fff2cf);border:5px solid var(--gold);border-top-color:var(--purple);border-radius:24px;box-shadow:0 0 0 3px #fff inset,0 6px 0 var(--gold-deep);transition:box-shadow .2s}
+    .step-card:focus-within{box-shadow:0 0 0 3px #fff inset,0 6px 0 var(--gold-deep),0 0 0 5px #8751ca35}
+    .step-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:20px}
+    .step-head span:last-child{padding:3px 11px;border:1px solid #7040ad;border-radius:99px;background:linear-gradient(120deg,#a779e8,var(--purple));color:#fff;font-size:15px;white-space:nowrap;box-shadow:0 3px 0 #60329b}
+    .segments{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 10px;padding:3px;border-radius:99px;background:#f1e6ff}
+    .segments span{height:9px;border-radius:99px;background:#d9d3c2;transition:background .3s,transform .3s}
+    .segments span.on{background:linear-gradient(90deg,#a779e8,var(--purple));box-shadow:0 2px 4px #8751ca55;transform:scaleY(1.12)}
+    .intro{margin:4px 0 16px;color:var(--ink-soft);font-weight:700}
+    .field-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
+    .form-field{min-width:0;margin-bottom:12px}
+    .password-input-wrap{display:flex;align-items:stretch;gap:8px}
+    .password-input-wrap input{flex:1;min-width:0;width:0}
+    .password-toggle{flex:none;min-width:100px;min-height:44px;padding:6px 10px;border:2px solid #fff;border-radius:14px;background:linear-gradient(135deg,#fff15a,#ffad24 58%,#ff7b32);box-shadow:0 4px 0 #b85618,0 0 0 2px #f7b92b;color:#70400d;font-size:.95rem;font-weight:900;cursor:pointer;transition:filter .18s,transform .18s,box-shadow .18s,background .18s}
+    .password-toggle:hover{filter:saturate(1.2) brightness(1.08);transform:translateY(-3px) rotate(-2deg) scale(1.04);box-shadow:0 7px 0 #b85618,0 0 0 2px #f7b92b}
+    .password-toggle[aria-pressed="true"]{background:linear-gradient(135deg,#b7f5ff,#77dafa 58%,#7d8dff);box-shadow:0 4px 0 #2467a8,0 0 0 2px #6dd6ef;color:#123e65}
+    .password-toggle[aria-pressed="true"]:hover{box-shadow:0 7px 0 #2467a8,0 0 0 2px #6dd6ef}
+    .password-toggle:active{transform:translateY(1px) scale(.96);box-shadow:0 2px 0 #b85618}
+    .password-toggle[aria-pressed="true"]:active{box-shadow:0 2px 0 #2467a8}
+    .password-requirements{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 8px;margin:7px 0 0;padding:0;list-style:none}
+    .password-requirements li{display:flex;align-items:center;gap:6px;min-width:0;padding:5px 7px;border:1px solid #e8dfc7;border-radius:8px;background:#fff9e9;color:var(--ink-soft);font-size:.76rem;line-height:1.2;transition:background .18s,border-color .18s,color .18s}
+    .password-requirements li.met{border-color:#9bd2a0;background:#eaf8e9;color:#276b32}
+    .requirement-icon{flex:none;font-size:.95rem;font-weight:800}
+    .requirement-state{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    label{display:block;margin-bottom:5px;color:var(--ink);font-size:.92rem;font-weight:800}
+    input,select{width:100%;min-height:44px;padding:7px 11px;border:2px solid #efe0b0;border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:.95rem;transition:border-color .18s,box-shadow .18s}
+    input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #0c91a333;outline:none}
+    .terms{display:flex;align-items:flex-start;gap:8px;margin:5px 0 10px;padding:9px 11px;background:linear-gradient(115deg,#f1e6ff,#e3f8ff);border:1px solid #d8c4f3;border-radius:12px;color:var(--ink-soft);font-size:.82rem;font-weight:700;line-height:1.25}
+    .terms input{width:18px;height:18px;min-height:18px;flex:none;margin:1px 0 0;accent-color:var(--purple)}
+    .terms a{color:var(--purple);font-weight:800}
+    .error{min-height:1.25em;margin:3px 0 0;color:#a52d35;font-weight:800;font-size:.88rem}
+    .go{display:block;width:100%;min-height:48px;margin-top:8px;padding:10px 12px;text-align:center;font-size:20px;border:0;border-radius:14px;background:linear-gradient(105deg,#ffa64d,var(--orange) 54%,var(--purple));box-shadow:0 5px 0 var(--orange-deep);color:#fff;font-weight:800;cursor:pointer;transition:filter .16s,transform .16s,box-shadow .16s}
+    .go:hover{filter:brightness(1.06);transform:translateY(-1px)}
+    .go:active{transform:translateY(3px);box-shadow:0 2px 0 var(--orange-deep)}
+    .notice{margin:10px 0 0;color:var(--ink-soft);text-align:center;font-size:.8rem;line-height:1.25}
+    .divider{height:16px;background:repeating-linear-gradient(-45deg,#fff6dc 0 12px,#f3dfae 12px 24px)}
+    .gold{padding:26px 48px 34px;background:linear-gradient(#f9c23c,#f2ab1c);min-height:140px;text-align:center}
+    .signup-card{max-width:620px;margin:0 auto;padding:14px 24px;background:#fff6dc;border:3px solid #fff;border-radius:20px;box-shadow:0 5px 0 var(--gold-deep)}
+    .signup-card h2{margin:0;color:#7a4306;font-size:25px;text-shadow:0 2px 0 #ffe9a8}
+    .signup-card p{margin:3px 0 12px;font-weight:700;color:var(--ink-soft)}
+    .btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 22px;border:0;border-radius:12px;background:linear-gradient(110deg,var(--cyan),var(--purple));box-shadow:0 4px 0 #60329b;color:#fff;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;transition:filter .16s,transform .16s}
+    .btn:hover{filter:brightness(1.08);transform:translateY(-2px)}
+    .btn:active{transform:translateY(2px);box-shadow:0 2px 0 #60329b}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-7px) rotate(1deg)}}
+    @keyframes drift{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-8px) scale(1.08)}}
+    @media(max-width:1100px){.hud{padding:0 20px}.stage{grid-template-columns:1fr;width:560px;gap:24px}.gold{padding:24px}}
+    @media(max-width:600px){
+      .hud{height:60px;padding:0 12px;gap:10px}.brand{font-size:16px}.brand-icon{width:38px;height:38px}
+      .banner{margin-top:20px;padding:12px 18px}.banner h1{font-size:30px}
+      .stage{padding:24px 16px 30px}.island-ground{width:260px;height:240px}.island-ground::before{height:105px}
+      .avatar{width:180px;height:180px;margin-bottom:36px}.step-card{padding:18px 16px}
+      .step-head{font-size:18px}.step-head span:last-child{font-size:14px}.field-grid{grid-template-columns:1fr;gap:0}
+      .form-field{margin-bottom:10px}.password-requirements{grid-template-columns:1fr}.gold{padding:20px 16px 28px}
+    }
+    @media(max-width:380px){.brand{font-size:14px}.hud-btn{width:40px;height:40px}}
+    @media(prefers-reduced-motion:reduce){.avatar,.float{animation:none}.go,.btn,input,select,.step-card,.segments span,.password-toggle{transition:none}.password-toggle:hover,.password-toggle:active{transform:none}}

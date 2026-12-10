@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Matemáticas · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="matematicas.css">
+
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="app">
+    <header class="bar-top">
+      <a class="logo" href="index.html#map" aria-label="Volver a la isla"><span class="fox"><img src="assets/images/imagen_oficial_zorro_spark.jpg" alt="" data-fallback="🦊"></span><span>STUDY PLAY</span></a>
+      <nav class="subject-switch" aria-label="Materias">
+        <a href="matematicas.html" aria-current="page">🔢 <span>Matemáticas</span></a>
+        <a href="espanol.html">📖 <span>Español</span></a>
+        <a href="ciencias.html">🌱 <span>Ciencias</span></a>
+      </nav>
+      <span class="spacer"></span>
+      <a class="chip back" href="index.html#map">🏝️ Volver a la isla</a>
+      <span class="chip streak" id="streak">🔥 0 días</span>
+      <span class="chip" title="Monedas">🪙 <b id="coins">0</b></span>
+      <a class="avatar" href="perfil.html" id="avatar" aria-label="Perfil">🙂</a>
+    </header>
+    <main class="world">
+      <section class="hero" aria-labelledby="title">
+        <div class="sign">
+          <div class="fox" id="mascot" role="button" tabindex="0" aria-label="Tocar al zorro"><img src="assets/images/imagen_oficial_zorro_spark.jpg" alt="" data-fallback="🦊"></div>
+          <span class="ribbon">🔢 MUNDO 02 · RETOS DE MATES</span>
+          <h1 id="title">Zona de Matemáticas</h1>
+          <p class="say" id="say">¡Hola, explorador!</p>
+          <div class="lv"><span id="levelTxt">Nivel 1</span><span id="xpTxt">0 / 100 XP</span></div>
+          <div class="meter"><i id="xpFill"></i></div>
+          <div class="sign-actions">
+            <a class="btn orange" href="estudio.html?materia=matematicas">⏱ Entrenar con Pomodoro</a>
+            <button class="btn blue" type="button" id="openDialog">＋ Nueva misión</button>
+          </div>
+        </div>
+        <div class="obs" role="group" aria-label="Progreso de misiones">
+          <div class="ring" id="ring" role="img" aria-label="Progreso de misiones"><div class="ring-in"><div class="digits"><i>1</i><i>2</i><i>3</i><i>4</i></div></div></div>
+          <span class="pill" id="ringLabel">0 de 0</span>
+        </div>
+      </section>
+      <section class="island" id="missions" aria-label="Camino de misiones">
+        <span class="deco deco-tl-math" aria-hidden="true">🌲</span><span class="deco deco-tr-math" aria-hidden="true">🌳</span>
+        <span class="deco deco-bl-math" aria-hidden="true">🌴</span><span class="deco deco-br-math" aria-hidden="true">🔭</span>
+        <div class="island-title"><h2>🗺️ Camino de misiones</h2></div>
+        <div class="stops" id="stops"></div>
+      </section>
+      <div class="panels">
+        <section class="wood quest-sign" id="detail" aria-live="polite"></section>
+        <div class="rail">
+          <section class="card"><h2>🏆 Tu avance</h2>
+            <div class="stats">
+              <div class="stat"><span>Misiones</span><strong id="total">0</strong></div>
+              <div class="stat"><span>Ganadas</span><strong id="done">0</strong></div>
+              <div class="stat"><span>Por ganar</span><strong id="pending">0</strong></div>
+              <div class="stat"><span>Estudio</span><strong id="minutes">0 min</strong></div>
+              <div class="stat"><span>Sesiones</span><strong id="sessions">0</strong></div>
+              <div class="stat"><span>Progreso</span><strong id="percent">0%</strong></div>
+            </div>
+          </section>
+          <section class="panel grade-goal"><h2>🎯 Tu meta</h2><div class="grade-summary" id="gradeSummary" aria-live="polite"></div>
+            <form id="goalForm"><label for="subjectGoal">🎯 Meta / 5<input id="subjectGoal" type="number" min="0.1" max="5" step="0.1" required placeholder="4,0" aria-label="Meta de promedio entre 0,1 y 5"></label><button class="primary-button" type="submit">Guardar</button></form>
+            <button class="icon-button" type="button" id="clearGoal">Quitar meta</button>
+          </section>
+          <section class="card"><h2>🎖️ Insignias</h2><div class="badges" id="badges"></div></section>
+          <section class="card chest"><button type="button" id="chest" aria-label="Cofre del tesoro">🎁</button><p id="chestTxt"></p></section>
+        </div>
+      </div>
+    </main>
+  </div>
+  <dialog id="taskDialog">
+    <form method="dialog" id="dialogForm">
+      <h2>✨ Nueva misión</h2>
+      <label class="field">Nombre<input name="title" maxlength="90" required placeholder="¿Qué reto vas a completar?"></label>
+      <label class="field">Enunciado o detalles (opcional)<textarea name="description" maxlength="1500" rows="3" placeholder="Agrega las instrucciones, ejercicios o tema de la tarea"></textarea></label>
+      <label class="field">Fecha límite<input name="due" type="date"></label>
+      <label class="field">Dificultad<select name="priority"><option value="alta">Alta ⭐⭐⭐</option><option value="media" selected>Media ⭐⭐</option><option value="baja">Baja ⭐</option></select></label>
+      <div class="actions"><button class="btn gray" value="cancel">Cancelar</button><button class="btn blue" id="saveDialog" value="default">Crear misión</button></div>
+    </form>
+  </dialog>
+  <dialog id="levelDialog"><div class="center"><div class="big">🎉</div><h2>¡Subiste al nivel <span id="newLevel"></span>!</h2><p>El zorro está orgulloso de ti.</p><form method="dialog"><button class="btn orange">¡Genial!</button></form></div></dialog>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="student-tasks-sync.js" defer></script>
+  <script src="matematicas.js" defer></script>
+</body>
+</html>

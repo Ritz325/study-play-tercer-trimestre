@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Crear cuenta · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="registro.css">
+
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="screen">
+    <header class="hud">
+      <a class="brand" href="index.html" aria-label="Study Play">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>STUDY PLAY</span>
+      </a>
+      <span class="hud-spacer"></span>
+      <a class="hud-btn" href="index.html" aria-label="Volver al mapa" title="Volver al mapa">🗺️</a>
+    </header>
+    <main id="main-content">
+    <div class="banner">
+      <h1 id="registerTitle">¡Comienza la aventura!</h1>
+      <p>Crea tu cuenta y conoce a tu mentor</p>
+    </div>
+    <section class="stage" aria-label="Crear una cuenta">
+      <div class="island">
+        <span class="float a" aria-hidden="true">★</span>
+        <span class="float b" aria-hidden="true">✦</span>
+        <span class="float c" aria-hidden="true">⚡</span>
+        <div class="island-ground"><span class="avatar" role="img" aria-label="Zorro Spark te acompaña en tu aventura"></span></div>
+        <p class="mentor-name">🚀 ¡Elige tu propio camino!</p>
+      </div>
+      <section class="step-card" aria-labelledby="formTitle">
+        <div class="step-head"><span id="formTitle">CREAR CUENTA</span><span>⭐ Paso 1 de 2</span></div>
+        <div class="segments" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+        <p class="intro">Completa tus datos y selecciona tu tipo de cuenta.</p>
+        <form id="registerForm">
+          <div class="form-field">
+            <label for="accountType">Tipo de cuenta</label>
+            <select id="accountType" name="accountType" required>
+              <option value="student">Estudiante</option>
+              <option value="teacher">Docente</option>
+            </select>
+          </div>
+          <div class="field-grid">
+            <div class="form-field">
+              <label for="name">♟ Nombre</label>
+              <input id="name" name="name" type="text" autocomplete="name" maxlength="32" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-field">
+              <label for="email">✉ Correo electrónico</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@gmail.com" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="password">🔒 Contraseña</label>
+            <div class="password-input-wrap">
+              <input id="password" name="password" type="password" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^A-Za-z0-9]).{8,}" aria-describedby="passwordHint" placeholder="Crea una contraseña segura" required>
+              <button class="password-toggle" id="togglePassword" type="button" aria-controls="password" aria-label="Mostrar contraseña" aria-pressed="false">👀 Ver</button>
+            </div>
+            <ul class="password-requirements" id="passwordHint" aria-label="Requisitos de la contraseña">
+              <li data-password-rule="length"><span class="requirement-icon" aria-hidden="true">○</span><span>Al menos 8 caracteres</span><span class="requirement-state" aria-live="polite">Pendiente</span></li>
+              <li data-password-rule="uppercase"><span class="requirement-icon" aria-hidden="true">○</span><span>Una letra mayúscula</span><span class="requirement-state" aria-live="polite">Pendiente</span></li>
+              <li data-password-rule="lowercase"><span class="requirement-icon" aria-hidden="true">○</span><span>Una letra minúscula</span><span class="requirement-state" aria-live="polite">Pendiente</span></li>
+              <li data-password-rule="number"><span class="requirement-icon" aria-hidden="true">○</span><span>Un número</span><span class="requirement-state" aria-live="polite">Pendiente</span></li>
+              <li data-password-rule="special"><span class="requirement-icon" aria-hidden="true">○</span><span>Un carácter especial</span><span class="requirement-state" aria-live="polite">Pendiente</span></li>
+            </ul>
+          </div>
+          <div class="form-field">
+            <label for="confirmPassword">🔑 Confirmar contraseña</label>
+            <div class="password-input-wrap">
+              <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="Repite tu contraseña" required>
+              <button class="password-toggle" id="toggleConfirmPassword" type="button" aria-controls="confirmPassword" aria-label="Mostrar contraseña" aria-pressed="false">👀 Ver</button>
+            </div>
+          </div>
+          <label class="terms" for="acceptTerms">
+            <input id="acceptTerms" name="acceptTerms" type="checkbox" required>
+            <span>Al registrarte aceptas los <a href="terminos.html#condiciones" id="termsLink" target="_blank" rel="noopener">Términos de Uso</a> y la <a href="terminos.html#privacidad" id="privacyLink" target="_blank" rel="noopener">Política de Privacidad</a>.</span>
+          </label>
+          <p class="error" id="formError" role="alert"></p>
+          <button class="go" type="submit">Crear cuenta</button>
+        </form>
+        <p class="notice">Tu contraseña se protege con scrypt y no se guarda en texto plano. Podrás iniciar sesión desde tus dispositivos.</p>
+      </section>
+    </section>
+    <div class="divider"></div>
+    </main>
+    <footer class="gold" aria-label="Iniciar sesión">
+      <div class="signup-card">
+        <h2>¿Ya tienes una cuenta?</h2>
+        <p>Continúa tu aventura justo donde la dejaste.</p>
+        <a class="btn" href="login.html">Iniciar sesión</a>
+      </div>
+    </footer>
+  </div>
+  <script src="registro.js" defer></script>
+</body>
+</html>

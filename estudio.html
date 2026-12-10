@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sala de estudio · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estudio.css">
+
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <header class="bar-top">
+    <a class="logo" href="index.html#map" aria-label="Volver a la isla"><span class="fox"><img src="assets/images/imagen_oficial_zorro_spark.jpg" alt="" data-fallback="🦊"></span><span>STUDY PLAY</span></a>
+    <span class="spacer"></span>
+    <a class="chip map" href="index.html#map">🗺️ Mapa</a>
+    <a class="chip back" id="subjectLink" href="index.html#map">📚 <span id="subjectChip">Materia</span></a>
+    <span class="chip here" aria-current="page">⏱ Pomodoro</span>
+    <span class="chip streak" id="streak">🔥 0 días</span>
+    <span class="chip name">🙂 <b id="navUserName">Invitado</b></span>
+    <a class="avatar" href="perfil.html" id="avatar" aria-label="Perfil">🙂</a>
+  </header>
+
+  <main class="world">
+    <section class="sign" aria-labelledby="title">
+      <div class="fox" id="mascot" role="button" tabindex="0" aria-label="Tocar al zorro"><img src="assets/images/imagen_oficial_zorro_spark.jpg" alt="" data-fallback="🦊"></div>
+      <span class="ribbon">🍅 ZONA DE CONCENTRACIÓN</span>
+      <h1 id="title">Sala de Entrenamiento</h1>
+      <p class="sub" id="subjectSubtitle">Sesión Pomodoro</p>
+      <p class="say" id="say">🐾 <span id="mentorName">Sin mentor</span>: ¡Una ronda a la vez!</p>
+    </section>
+
+    <section class="island" id="timer" data-mode="focus" aria-labelledby="timerTitle">
+      <span class="deco deco-tl-study" aria-hidden="true">🌲</span><span class="deco deco-tr-study" aria-hidden="true">🌳</span>
+      <span class="deco deco-bl-study" aria-hidden="true">🌴</span><span class="deco deco-br-study" aria-hidden="true">🔭</span>
+      <div class="island-title"><h2 id="timerTitle">🍅 Pomodoro</h2><span class="count" id="sessionCount">Sesiones 0</span></div>
+      <div class="timer">
+        <p class="mode-label" id="modeLabel">Sesión de enfoque</p>
+        <div class="ring" id="ring"><div class="ring-in"><div class="timer-display" id="timerDisplay" aria-live="off">25:00</div><div class="timer-state" id="timerState" role="status" aria-live="polite">Lista para empezar</div></div></div>
+        <div class="controls">
+          <button class="round" type="button" id="resetButton" aria-label="Reiniciar">↻</button>
+          <button class="round main" type="button" id="toggleButton" aria-label="Iniciar temporizador">▶</button>
+          <button class="round" type="button" id="skipButton" aria-label="Saltar intervalo">⏭</button>
+        </div>
+        <div class="metrics">
+          <div class="metric"><strong id="focusMinutes">0 min</strong><span>Tiempo enfocado</span></div>
+          <div class="metric"><strong id="completedCount">0</strong><span>Sesiones</span></div>
+          <div class="metric"><strong id="breakMinutes">0 min</strong><span>Descansos</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="panels">
+      <div class="col">
+        <section class="card" aria-labelledby="weeklyTitle">
+          <h2>🏆 Estadísticas de <span id="statsSubject">la materia</span></h2>
+          <div class="stats">
+            <div class="stat"><span>Estudiado esta semana</span><strong id="weekHours">0 min</strong></div>
+            <div class="stat"><span>Sesiones completadas</span><strong id="allSessions">0</strong></div>
+            <div class="stat"><span>Promedio por día</span><strong id="dailyAverage">0 min</strong></div>
+            <div class="stat"><span>Racha de estudio</span><strong id="studyStreak">0 días</strong></div>
+          </div>
+          <h3 class="week-title" id="weeklyTitle">Horas por día · esta semana</h3>
+          <div class="week-chart" id="weekChart" role="img" aria-label="Tiempo de estudio semanal"></div>
+        </section>
+        <section class="card"><h2>🕒 Sesiones recientes</h2><div class="recent-list" id="recentSessions"></div></section>
+      </div>
+      <div class="col">
+        <section class="card">
+          <h2>⚙️ Configuración de sesión</h2>
+          <div class="settings-grid">
+            <div class="setting"><label for="focusDuration">Duración Pomodoro</label><select id="focusDuration"><option value="25">25 min</option><option value="30">30 min</option><option value="45">45 min</option><option value="50">50 min</option></select></div>
+            <div class="setting"><label for="shortBreak">Descanso corto</label><select id="shortBreak"><option value="5">5 min</option><option value="3">3 min</option><option value="10">10 min</option></select></div>
+            <div class="setting"><label for="longBreak">Descanso largo</label><select id="longBreak"><option value="15">15 min</option><option value="10">10 min</option><option value="20">20 min</option></select></div>
+            <div class="setting"><label for="longEvery">Sesiones hasta descanso largo</label><select id="longEvery"><option value="4">4 sesiones</option><option value="3">3 sesiones</option><option value="5">5 sesiones</option></select></div>
+          </div>
+        </section>
+        <section class="wood focus-sign">
+          <h2>🎯 Sesión enfocada</h2>
+          <div class="task-explanation" id="taskExplanation" hidden><strong>📘 Explicación del mentor</strong><p id="taskExplanationText"></p></div>
+          <p>Las horas se suman a la materia solo al completar el temporizador. Los descansos no aumentan el tiempo estudiado.</p>
+          <a class="btn blue" id="subjectBack" href="index.html#map">← Volver a las misiones</a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <aside class="study-mentor" id="studyMentor" hidden aria-label="Consulta al mentor durante el Pomodoro">
+    <button class="study-mentor-toggle" id="studyMentorToggle" type="button" aria-expanded="false" aria-controls="studyMentorPanel">
+      <span class="study-mentor-avatar" id="studyMentorToggleAvatar" aria-hidden="true">🐾</span>
+      <span>💬 Consultar al mentor</span>
+    </button>
+    <section class="study-mentor-panel" id="studyMentorPanel" aria-label="Asistente del mentor">
+      <header class="study-mentor-head">
+        <span class="study-mentor-avatar" id="studyMentorAvatar" aria-hidden="true">🐾</span>
+        <span class="study-mentor-head-copy"><strong id="studyMentorName">Tu mentor</strong><small id="studyMentorTask"></small></span>
+        <button class="study-mentor-close" id="studyMentorClose" type="button" aria-label="Minimizar chat del mentor">−</button>
+      </header>
+      <div class="study-mentor-messages" id="studyMentorMessages" role="log" aria-label="Mensajes del mentor" aria-live="polite"></div>
+      <form class="study-mentor-form" id="studyMentorForm">
+        <textarea id="studyMentorInput" rows="1" maxlength="500" placeholder="¿Qué duda tienes?" aria-label="Pregunta al mentor"></textarea>
+        <button id="studyMentorSend" type="submit">Enviar</button>
+      </form>
+    </section>
+  </aside>
+
+  <script src="estudio.js" defer></script>
+</body>
+</html>

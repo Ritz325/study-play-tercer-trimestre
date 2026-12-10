@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <title>Panel administrador · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link rel="stylesheet" href="theme.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <div class="admin-app">
+    <aside class="admin-sidebar">
+      <a class="admin-brand" href="admin.html" aria-label="Study Play, panel administrador">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>STUDY PLAY<small>ADMINISTRACIÓN</small></span>
+      </a>
+      <p class="sidebar-caption">INFORMES ACADÉMICOS</p>
+      <nav aria-label="Navegación administrativa">
+        <a class="sidebar-link active" href="#overview"><span aria-hidden="true">▦</span> Resumen general</a>
+        <a class="sidebar-link" href="#subjects"><span aria-hidden="true">◫</span> Progreso por materia</a>
+        <a class="sidebar-link" href="#results"><span aria-hidden="true">◷</span> Resultados y notas</a>
+      </nav>
+      <div class="sidebar-note">
+        <span aria-hidden="true">✦</span>
+        <p>Un vistazo al progreso de aprendizaje de toda la comunidad.</p>
+      </div>
+      <a class="sidebar-back" href="index.html">← Volver a Study Play</a>
+    </aside>
+
+    <div class="admin-page">
+      <header class="admin-topbar">
+        <p class="breadcrumb">Study Play <span aria-hidden="true">/</span> Administración</p>
+        <div class="topbar-actions">
+          <button type="button" id="darkModeToggle" aria-pressed="false">🌙 Activar modo oscuro</button>
+          <span class="admin-user"><span class="user-avatar" id="adminAvatar">A</span><span id="adminName">Administrador</span></span>
+          <button type="button" class="logout-button" id="adminLogout">Cerrar sesión</button>
+        </div>
+      </header>
+
+      <main class="admin-main">
+        <section class="admin-heading" id="overview">
+          <div>
+            <p class="eyebrow">PANEL DE CONTROL · STUDY PLAY</p>
+            <h1>Resumen académico</h1>
+            <p id="reportSubtitle">Consulta el avance y los resultados registrados por la comunidad.</p>
+          </div>
+          <button type="button" class="refresh-button" id="refreshDashboard"><span aria-hidden="true">↻</span> Actualizar informe</button>
+        </section>
+
+        <p class="admin-status" id="adminStatus" role="status" aria-live="polite"></p>
+
+        <section class="admin-stats" aria-label="Indicadores generales">
+          <article class="stat-card stat-students">
+            <span class="stat-icon" aria-hidden="true">♙</span>
+            <span class="stat-label">Estudiantes registrados</span>
+            <strong id="studentCount">—</strong>
+            <small>cuentas de estudiante</small>
+          </article>
+          <article class="stat-card stat-teachers">
+            <span class="stat-icon" aria-hidden="true">♧</span>
+            <span class="stat-label">Docentes registrados</span>
+            <strong id="teacherCount">—</strong>
+            <small>cuentas de docente</small>
+          </article>
+          <article class="stat-card stat-average">
+            <span class="stat-icon" aria-hidden="true">★</span>
+            <span class="stat-label">Promedio general</span>
+            <strong id="averageGrade">—</strong>
+            <small>nota confirmada · sobre 5,0</small>
+          </article>
+          <article class="stat-card stat-pending">
+            <span class="stat-icon" aria-hidden="true">◷</span>
+            <span class="stat-label">Entregas por revisar</span>
+            <strong id="pendingCount">—</strong>
+            <small id="completedCount">de — entregas completadas</small>
+          </article>
+        </section>
+
+        <section class="analytics-grid" id="results" aria-label="Análisis de resultados">
+          <article class="panel trend-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">TENDENCIA DE CALIFICACIONES</p>
+                <h2>Progreso en los últimos 12 meses</h2>
+                <p>Promedio mensual de notas confirmadas por docentes</p>
+              </div>
+              <span class="panel-badge"><span aria-hidden="true">●</span> Nota / 5,0</span>
+            </div>
+            <div class="chart-wrap" id="monthlyChart" aria-live="polite"></div>
+            <p class="chart-footnote">Solo se incluyen calificaciones registradas tras la revisión docente.</p>
+          </article>
+
+          <article class="panel distribution-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">DESEMPEÑO ESTUDIANTIL</p>
+                <h2>Distribución de promedios</h2>
+                <p>Promedio individual de notas confirmadas</p>
+              </div>
+            </div>
+            <div class="distribution-content">
+              <div class="grade-donut" id="gradeDonut" role="img" aria-label="Distribución de promedios de estudiantes">
+                <span><strong id="studentsWithGrades">0</strong><small>con notas</small></span>
+              </div>
+              <ul class="grade-legend" id="gradeLegend" aria-label="Rangos de promedio"></ul>
+            </div>
+            <div class="review-summary">
+              <div><span class="result-dot correct"></span><span>Entregas aprobadas</span><strong id="correctCount">—</strong></div>
+              <div><span class="result-dot incorrect"></span><span>Entregas por reforzar</span><strong id="incorrectCount">—</strong></div>
+            </div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel subjects-panel" id="subjects">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">RENDIMIENTO ACADÉMICO</p>
+                <h2>Progreso por materia</h2>
+                <p>Notas y avance de las entregas completadas</p>
+              </div>
+            </div>
+            <div class="subject-list" id="subjectList"></div>
+          </article>
+
+          <article class="panel review-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">SEGUIMIENTO DE REVISIÓN</p>
+                <h2>Entregas evaluadas</h2>
+                <p>Proporción de entregas completadas con nota confirmada</p>
+              </div>
+            </div>
+            <div class="review-number"><strong id="reviewedCount">—</strong><span>revisadas</span></div>
+            <div class="review-track" id="reviewProgressBar" role="progressbar" aria-label="Entregas revisadas" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+              <span id="reviewProgressFill"></span>
+            </div>
+            <p class="review-progress-copy" id="reviewProgressText">Cargando el progreso de revisión…</p>
+            <div class="review-callout">
+              <span aria-hidden="true">✓</span>
+              <p>Las notas reflejan resultados registrados y confirmados por los docentes.</p>
+            </div>
+          </article>
+        </section>
+
+        <footer class="admin-footer">
+          <span>Study Play · Informe estadístico</span>
+          <span id="reportUpdated">Actualizando datos…</span>
+        </footer>
+      </main>
+    </div>
+  </div>
+  <script src="admin.js" defer></script>
+</body>
+</html>

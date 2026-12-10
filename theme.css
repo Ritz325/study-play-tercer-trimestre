@@ -1,0 +1,547 @@
+html[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+html[data-theme="dark"] body {
+  color: #e8f1ff !important;
+  background-color: #10182b !important;
+  background-image:
+    radial-gradient(ellipse at 12% 8%, #294b744a, transparent 38%),
+    radial-gradient(ellipse at 88% 40%, #46327330, transparent 35%),
+    linear-gradient(145deg, #10182b, #14233a 55%, #17233c) !important;
+}
+
+html[data-theme="dark"] body :is(.screen, .player, .profile-panel) {
+  color: #e8f1ff;
+  background: linear-gradient(145deg, #1d2b43, #18243a) !important;
+  border-color: #536582;
+  box-shadow: 0 8px 26px #050a1680;
+}
+
+html[data-theme="dark"] body :is(.gold) {
+  color: #fff3cc;
+  background:
+    radial-gradient(ellipse at 92% 5%, #ffc93320, transparent 34%),
+    linear-gradient(145deg, #45301f, #30283a 55%, #242b43) !important;
+  border-color: #8c6437;
+  box-shadow: inset 0 1px #ffd36a22, 0 10px 24px #080d1a66;
+}
+
+html[data-theme="dark"] body :is(.sign, .world-hero, .banner, .step-card, .signup-card) {
+  color: #eef5ff;
+  background:
+    radial-gradient(ellipse at 100% 0, #45c9eb20, transparent 40%),
+    linear-gradient(125deg, #1d2d46, #202b42 62%, #292b49) !important;
+  border-color: #536b8e;
+  box-shadow: inset 0 1px #ffffff12, 0 8px 22px #080d1a66;
+}
+
+html[data-theme="dark"] body :is(.wood, .quest-sign) {
+  color: #fff0cc;
+  background:
+    repeating-linear-gradient(180deg, #67442f 0 29px, #795036 29px 31px) !important;
+  border-color: #33251f;
+  box-shadow: 0 7px 0 #211a1b, 0 12px 26px #080d1a80;
+  text-shadow: 0 2px #33251f;
+}
+
+html[data-theme="dark"] body :is(.island) {
+  color: #f0fff2;
+  background:
+    radial-gradient(ellipse at 50% 25%, #64d48640, transparent 58%),
+    linear-gradient(145deg, #245b4b, #17473f 62%, #16383b) !important;
+  border-color: #87c99d;
+  box-shadow: 0 8px 0 #132c2c, 0 18px 34px #070d1970;
+}
+
+html[data-theme="dark"] body :is(
+  .card, .panel, .grade-entry, .grade-goal, .task-board, .task-row,
+  .chat, .chat-body, .msgs, .quick, .ctx, .privacy-note, .composer, .bubble, .message, .setting, .setting-body, .settings-grid,
+  .recent-list, .checklist, .mentor-example, .activity-card, .modal, .stat,
+  .summary-line, .tag, .badge, .chip, .pill, .grade-metric, .profile-shortcut,
+  .achievement, .subject-grade, .task-card, .mission-card, .mentor-card,
+  .task, .mentor-step, .mentor-equation, .chat-compose, .setting-body,
+  .quest-description, .say, .filter, .profile-shortcut, dialog
+) {
+  color: #e6efff;
+  background-color: #202e46;
+  border-color: #485d7a;
+  box-shadow: 0 5px 16px #080d1a40;
+  text-shadow: none;
+}
+
+html[data-theme="dark"] body :is(.term-card, .unassigned-task, .term-tasks) {
+  color: #e6efff;
+  background: linear-gradient(145deg, #202e46, #252b44);
+  border-color: #536582;
+}
+
+html[data-theme="dark"] body .auth-menu > summary {
+  color: #70400d;
+}
+
+html[data-theme="dark"] body :is(.term-dates, .term-empty, .term-tasks small, .term-update-status) {
+  color: #c1d5ee;
+}
+
+html[data-theme="dark"] body .term-topic {
+  color: #f4eaff;
+  background: linear-gradient(120deg, #493767, #30466b);
+  border: 1px solid #8a78c4;
+}
+
+html[data-theme="dark"] body .unassigned-task select {
+  color: #f1f6ff;
+  background: #111d31;
+  border-color: #617895;
+}
+
+html[data-theme="dark"] body :is(h1, h2, h3, h4, p, label, small, strong, li, summary, dt, dd, figcaption) {
+  color: #eaf2ff;
+  text-shadow: none;
+}
+
+html[data-theme="dark"] body :is(.lv, .stat span, .summary-line, .summary-line span, .task small, .task .st, .grade-summary, .grade-meta-note, .quest-topic, .quest-description strong, .mentor-step-copy, .chat-status, .nav-user-name span) {
+  color: #c1d5ee;
+}
+
+html[data-theme="dark"] body :is(.stat strong, .summary-line strong, .subject-grade strong, .grade-metric strong, .step-head) {
+  color: #fff1bd;
+}
+
+html[data-theme="dark"] body :is(.card h2, .panel h2, .section-title h2, .world-hero h1) {
+  color: #f5e5ad;
+}
+
+html[data-theme="dark"] body :is(.bar-top, .topbar, .hud) {
+  box-shadow: 0 4px 0 #753d2c, 0 8px 22px #070d1970;
+}
+
+html[data-theme="dark"] body :is(.switch a[aria-current="page"], .game-nav a[aria-current="page"]) {
+  color: #17233c;
+  background: linear-gradient(135deg, #fff2bd, #ffd45b);
+  box-shadow: 0 0 0 2px #fff8, 0 4px 12px #080d1a70;
+}
+
+html[data-theme="dark"] body :is(.filter[aria-pressed="true"], .filter[aria-pressed="true"]:hover) {
+  color: #fff;
+  background: linear-gradient(135deg, #13a5bb, #176bd1);
+  box-shadow: 0 0 0 2px #62e2ef65, 0 3px 12px #080d1a70;
+}
+
+html[data-theme="dark"] body :is(.ribbon, .quest-topic, .chapter-tag, .mentor-name) {
+  color: #f4eaff;
+  background: linear-gradient(120deg, #493767, #30466b);
+  border-color: #8a78c4;
+  box-shadow: 0 3px 10px #080d1a50;
+}
+
+html[data-theme="dark"] body :is(.say, .quest-description, .step-card, .checklist, .mentor-example) {
+  background: linear-gradient(125deg, #273953, #202e46);
+  border-color: #536d8f;
+}
+
+html[data-theme="dark"] body .msgs {
+  background:
+    radial-gradient(ellipse at 12% 10%, #35577b35, transparent 40%),
+    linear-gradient(160deg, #17243a, #1d2c44 58%, #20283e);
+}
+
+html[data-theme="dark"] body .quick {
+  background: linear-gradient(100deg, #202f49, #2a304b);
+  border-top: 1px solid #536a8b;
+}
+
+html[data-theme="dark"] body :is(.privacy-note, .composer) {
+  color: #b7cbe4;
+  background: linear-gradient(100deg, #202f49, #252b44);
+}
+
+html[data-theme="dark"] body .quick button {
+  color: #eaf2ff;
+  background: linear-gradient(135deg, #35496a, #3c3a69);
+  border-color: #7084ad;
+  box-shadow: 0 3px 10px #080d1a70;
+}
+
+html[data-theme="dark"] body .quick button:hover {
+  background: linear-gradient(135deg, #416295, #594d91);
+  box-shadow: 0 0 0 2px #75dcff70, 0 6px 16px #050a1680;
+}
+
+html[data-theme="dark"] body .ctx {
+  color: #ffe4a3;
+  background: linear-gradient(100deg, #45354a, #303551);
+  border-color: #78618d;
+}
+
+html[data-theme="dark"] body :is(.ctx a, .ctx button) {
+  color: #e9f2ff;
+  background: linear-gradient(135deg, #31568a, #514583);
+  box-shadow: 0 3px 10px #080d1a70;
+}
+
+html[data-theme="dark"] body .msg.mentor .bubble {
+  color: #eaf2ff;
+  background: linear-gradient(135deg, #293d5b, #253451);
+  border-color: #6684aa;
+}
+
+html[data-theme="dark"] body .msg.user .bubble {
+  color: #fff;
+  background: linear-gradient(135deg, #2860c2, #5142a0);
+  border-color: #7d8df4;
+  box-shadow: 0 4px 14px #131c4880;
+}
+
+html[data-theme="dark"] body :is(.bubble-content .bubble-heading, .mentor-step, .mentor-step:nth-of-type(even), .mentor-visual-note) {
+  color: #eaf2ff;
+  background: linear-gradient(125deg, #293e59, #303253);
+  border-color: #657ba2;
+}
+
+html[data-theme="dark"] body :is(.activity-card, .pomodoro-action, .mentor-thought) {
+  color: #eaf2ff;
+  background: linear-gradient(135deg, #293e59, #343252);
+  border-color: #7385b1;
+  box-shadow: 0 5px 16px #080d1a70;
+}
+
+html[data-theme="dark"] body :is(.activity-question, .pomodoro-action p, .activity-head strong, .activity-head small) {
+  color: #eaf2ff;
+}
+
+html[data-theme="dark"] body .activity-option {
+  color: #eaf2ff;
+  background: linear-gradient(120deg, #263c58, #303253);
+  border-color: #7181a7;
+}
+
+html[data-theme="dark"] body .activity-option:has(input:checked) {
+  background: linear-gradient(120deg, #1d5b68, #344679);
+  border-color: #64deef;
+  box-shadow: 0 0 0 2px #0c91a355, 0 4px 14px #080d1a66;
+}
+
+html[data-theme="dark"] body :is(.stop, .spot, .task, .card, .mentor-card, .profile-shortcut, .filter) {
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease, background-color .18s ease;
+}
+
+html[data-theme="dark"] body :is(.stop:hover .orb, .spot:hover .orb, .task:hover, .card:hover, .mentor-card:hover, .profile-shortcut:hover, .filter:hover) {
+  filter: brightness(1.16);
+  box-shadow: 0 0 0 2px #75dcff70, 0 9px 24px #050a1680;
+}
+
+html[data-theme="dark"] body :is(.stop[aria-pressed="true"] .orb, .task[aria-pressed="true"], .card[aria-pressed="true"]) {
+  box-shadow: 0 0 0 3px #ffd95c, 0 0 22px #7fcbff70;
+}
+
+html[data-theme="dark"] body :is(input, textarea, select) {
+  color: #f1f6ff;
+  background: #111d31;
+  border-color: #617895;
+}
+
+html[data-theme="dark"] body :is(input, textarea, select):focus {
+  border-color: #6de0ff;
+  box-shadow: 0 0 0 3px #4cccf344;
+}
+
+html[data-theme="dark"] body :is(a:not(.btn):not(.primary-button), .empty a) {
+  color: #c8e5ff;
+}
+
+html[data-theme="dark"] body :is(button:disabled, input:disabled) {
+  filter: saturate(.72) brightness(.9);
+}
+
+html[data-theme="dark"] body .grade-entry button:disabled {
+  filter: none;
+}
+
+html[data-theme="dark"] body .grade-goal #clearGoal {
+  color: #fff0cc;
+  background: linear-gradient(135deg, #67442f, #795036);
+  border-color: #b77c48;
+  box-shadow: 0 3px 0 #33251f;
+}
+
+html[data-theme="dark"] body :is(.stat:nth-child(4n + 1), .summary-line:nth-child(4n + 1)) {
+  background-color: #23465d;
+}
+
+html[data-theme="dark"] body :is(.stat:nth-child(4n + 2), .summary-line:nth-child(4n + 2)) {
+  background-color: #4a3543;
+}
+
+html[data-theme="dark"] body :is(.stat:nth-child(4n + 3), .summary-line:nth-child(4n + 3)) {
+  background-color: #3a345b;
+}
+
+html[data-theme="dark"] body :is(.stat:nth-child(4n), .summary-line:nth-child(4n)) {
+  background-color: #294a3f;
+}
+
+html[data-theme="dark"] body :is(.map) {
+  background-color: #10182b;
+}
+
+html[data-theme="dark"] body :is(.map)::before {
+  filter: blur(9px) brightness(.52) saturate(1.25);
+}
+
+html[data-theme="dark"] body :is(
+  .teacher-review, .teacher-comment, .count, .metric, .empty, .recent-item,
+  .task-explanation,
+  .study-mentor-messages, .study-mentor-message, .study-mentor-form,
+  .password-requirements li
+) {
+  color: #344054;
+}
+
+html[data-theme="dark"] body :is(
+  .teacher-review, .teacher-comment, .count, .metric, .empty, .recent-item,
+  .task-explanation,
+  .study-mentor-messages, .study-mentor-message, .study-mentor-form,
+  .password-requirements li
+) :is(h1, h2, h3, h4, p, label, small, strong, li, summary, dt, dd, figcaption) {
+  color: #344054;
+  text-shadow: none;
+}
+
+html[data-theme="dark"] body .count {
+  color: #8a3410;
+}
+
+html[data-theme="dark"] body :is(.achievement, .task, .bubble-content li, .mentor-equation) {
+  color: #eaf2ff;
+}
+
+html[data-theme="dark"] body :is(.achievement, .task, .bubble-content li, .mentor-equation) :is(h1, h2, h3, h4, p, label, small, strong, li, summary, dt, dd, figcaption) {
+  color: #eaf2ff;
+  text-shadow: none;
+}
+
+html[data-theme="dark"] body .password-requirements li {
+  color: #344054;
+}
+
+html[data-theme="dark"] body .password-requirements li.met {
+  color: #276b32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-theme="dark"] body :is(.stop, .spot, .task, .card, .mentor-card, .profile-shortcut, .filter) {
+    transition: none;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 10000;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  transform: translateY(calc(-100% - .75rem));
+  padding: .75rem 1rem;
+  border: 2px solid #111827;
+  border-radius: .5rem;
+  background: #fff;
+  color: #111827;
+  font: 700 1rem/1.3 system-ui, sans-serif;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.motion-toggle {
+  position: fixed;
+  z-index: 9998;
+  inset-inline-end: max(.75rem, env(safe-area-inset-right));
+  inset-block-end: max(.75rem, env(safe-area-inset-bottom));
+  max-inline-size: calc(100vw - 1.5rem);
+  min-block-size: 44px;
+  padding: .5rem .75rem;
+  border: 2px solid #111827;
+  border-radius: .75rem;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 2px 8px #0006;
+  font: 700 .9rem/1.2 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.motion-toggle:hover {
+  background: #f3f4f6;
+}
+
+html[data-theme="light"] {
+  color-scheme: light;
+}
+
+html[data-theme="dark"] body .skip-link {
+  color: #111827 !important;
+}
+
+html[data-theme="light"] body :is(.btn, .go, .primary-button, .hero-action, .register-link, .back-link, .teacher-button:not(.secondary), .refresh-button, .empty a, .study-mentor-form button, .filter[aria-pressed="true"], .chip.back),
+html[data-theme="dark"] body :is(.btn, .go, .primary-button, .hero-action, .register-link, .back-link, .teacher-button:not(.secondary), .refresh-button, .empty a, .study-mentor-form button, .filter[aria-pressed="true"], .chip.back) {
+  border-color: #0b5563 !important;
+  background: #0b5563 !important;
+  background-image: none !important;
+  color: #fff !important;
+  box-shadow: 0 3px 0 #063b46 !important;
+}
+
+html[data-theme="light"] body :is(input, textarea, select) {
+  border-color: #64748b;
+  background-color: #fff;
+  color: #1f2937;
+}
+
+html[data-theme="light"] body .text-action {
+  color: #075985;
+}
+
+html[data-theme="light"] body :is(.achievement, .count) {
+  color: #344054;
+}
+
+html[data-theme="light"] body .recent-empty {
+  color: #475569;
+}
+
+html[data-theme="light"] body .chapter-tag {
+  color: #8a3410;
+}
+
+html[data-theme="light"] body .quest-topic {
+  border-color: #1e40af;
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+html[data-theme="light"] body .step-head span:last-child,
+html[data-theme="dark"] body .step-head span:last-child {
+  border-color: #4c1d75;
+  background: #5b2c91;
+  background-image: none;
+  color: #fff;
+}
+
+html[data-theme="light"] body :is(.bar-top, .hud, .topbar) {
+  border-color: #67240a !important;
+  background: #a8460d !important;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] body :is(.bar-top, .hud, .topbar) {
+  border-color: #67240a !important;
+  background: #87350c !important;
+  color: #fff !important;
+}
+
+html[data-theme="dark"] body :is(.login-link, .profile-trigger, .profile-panel a) {
+  color: #1f2937 !important;
+}
+
+html[data-theme="light"] body .bar-top .avatar,
+html[data-theme="dark"] body .bar-top .avatar {
+  color: #1f2937 !important;
+}
+
+html[data-theme="light"] body .round.main,
+html[data-theme="dark"] body .round.main {
+  border-color: #8a3410 !important;
+  background: #a8460d !important;
+  color: #fff !important;
+}
+
+html[data-theme="light"] body :is(.stat span, .metric span) {
+  color: #475569;
+}
+
+@media (max-width: 760px) {
+  .motion-toggle {
+    position: relative;
+    inset: auto;
+    display: block;
+    margin: .5rem .75rem .5rem auto;
+  }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+html[data-motion="paused"] *,
+html[data-motion="paused"] *::before,
+html[data-motion="paused"] *::after {
+  animation-play-state: paused !important;
+  transition-duration: 0s !important;
+}
+
+:where(a, button, input, textarea, select, summary, [tabindex="0"], [role="button"], [role="link"]):focus-visible {
+  outline: 3px solid #facc15 !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 2px #111827 !important;
+}
+
+button,
+summary,
+[role="button"] {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  min-block-size: 24px;
+  min-inline-size: 24px;
+}
+
+[id] {
+  scroll-margin-block-start: 6rem;
+}
+
+html {
+  scroll-padding-block-end: 5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+@media (forced-colors: active) {
+  :where(a, button, input, textarea, select, summary, [tabindex="0"], [role="button"], [role="link"]):focus-visible {
+    outline: 3px solid Highlight !important;
+    box-shadow: none !important;
+  }
+
+  .skip-link {
+    border-color: CanvasText;
+    background: Canvas;
+    color: CanvasText;
+  }
+
+  .motion-toggle {
+    border-color: ButtonText;
+    background: Canvas;
+    color: CanvasText;
+    box-shadow: none;
+  }
+}

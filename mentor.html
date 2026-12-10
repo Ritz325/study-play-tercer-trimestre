@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Elige tu mentor · Study Play</title>
+  <script src="theme.js"></script>
+  <script src="i18n.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="mentor.css">
+
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <div class="screen">
+    <header class="hud">
+      <a class="brand" href="index.html" aria-label="Study Play">
+        <span class="brand-icon" aria-hidden="true"></span>
+        <span>STUDY PLAY</span>
+      </a>
+      <span class="hud-spacer"></span>
+      <a class="hud-btn" href="registro.html" aria-label="Volver al registro" title="Volver al registro">↩️</a>
+    </header>
+    <main id="main-content">
+    <div id="mentorPanel">
+      <div class="banner">
+        <h1 id="pageTitle">Escoge tu mentor</h1>
+        <p>Elige con quién quieres vivir esta aventura</p>
+      </div>
+      <section class="gold">
+        <div class="section-title"><h2>Tus compañeros de aventura</h2></div>
+        <form id="mentorForm">
+          <div class="mentor-grid" role="radiogroup" aria-label="Selecciona tu mentor">
+            <label class="mentor-option mentor-panda">
+              <input type="radio" name="mentor" value="panda-zen" required>
+              <span class="mentor-card"><span class="mentor-image" aria-hidden="true"><img src="assets/images/imagen_oficial_panda_zen.jpg" alt=""></span><span class="mentor-copy"><h3>Panda Zen</h3><p>Calmado y metódico. Perfecto para planificar con detalle</p></span><span class="choice-indicator" aria-hidden="true"></span></span>
+            </label>
+            <label class="mentor-option mentor-fox">
+              <input type="radio" name="mentor" value="zorro-spark" required>
+              <span class="mentor-card"><span class="mentor-image" aria-hidden="true"><img src="assets/images/imagen_oficial_zorro_spark.jpg" alt=""></span><span class="mentor-copy"><h3>Zorro Spark</h3><p>Curioso y veloz. Ideal para explorar nuevos temas</p></span><span class="choice-indicator" aria-hidden="true"></span></span>
+            </label>
+            <label class="mentor-option mentor-cat">
+              <input type="radio" name="mentor" value="gata-luna" required>
+              <span class="mentor-card"><span class="mentor-image" aria-hidden="true"><img src="assets/images/imagen_oficial_gata_luna.jpg" alt=""></span><span class="mentor-copy"><h3>Gata Luna</h3><p>Creativa e intuitiva. Perfecta para artes y letras</p></span><span class="choice-indicator" aria-hidden="true"></span></span>
+            </label>
+            <label class="mentor-option mentor-turtle">
+              <input type="radio" name="mentor" value="tortuga-sage" required>
+              <span class="mentor-card"><span class="mentor-image" aria-hidden="true"><img src="assets/images/imagen_oficial_tortuga_sage.jpg" alt=""></span><span class="mentor-copy"><h3>Tortuga Sage</h3><p>Paciente y constante. Excelente para ciencias exactas</p></span><span class="choice-indicator" aria-hidden="true"></span></span>
+            </label>
+          </div>
+          <p class="error" id="formError" role="alert"></p>
+          <button class="go" type="submit">Confirmar mentor y comenzar</button>
+        </form>
+      </section>
+    </div>
+    <section class="missing" id="missingRegistration" hidden>
+      <h1>Primero crea tu cuenta</h1>
+      <p>Completa tus datos para poder guardar tu mentor.</p>
+      <a class="btn" href="registro.html">Ir al registro</a>
+    </section>
+    </main>
+  </div>
+  <script src="mentor.js" defer></script>
+</body>
+</html>
